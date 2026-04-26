@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obsession Arc — Est. 2024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#080808;--surface:#0e0e0e;--card:#121212;--border:#1e1e1e;
+  --white:#f4f1ec;--muted:#8b8b8b;--dim:#2a2a2a;
+  --red:#c41a1a;--red2:#e02020;
+  --font-display:'Poppins',sans-serif;--font-body:'Poppins',sans-serif;--font-script:'Alex Brush',cursive;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--black);color:var(--white);overflow-x:hidden;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:rgba(8,8,8,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:56px;}
+.n-logo{display:inline-flex;align-items:center;font-family:var(--font-display);font-size:20px;letter-spacing:3px;color:var(--white);cursor:pointer;text-decoration:none;line-height:1;}
+.n-links{display:flex;gap:2.5rem;}
+.n-links a{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:color .2s;text-decoration:none;}
+.n-links a:hover{color:var(--white);}
+.n-cart{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--white);cursor:pointer;border:1px solid var(--dim);padding:7px 18px;transition:all .2s;font-family:var(--font-body);background:none;}
+.n-cart:hover{background:var(--red);border-color:var(--red);}
+
+/* MARQUEE */
+.mq{background:var(--red);padding:11px 0;overflow:hidden;white-space:nowrap;}
+.mq-inner{display:inline-flex;gap:3rem;animation:mq 30s linear infinite;}
+.mq-inner span{font-size:10px;letter-spacing:4px;text-transform:uppercase;font-weight:700;color:#fff;}
+@keyframes mq{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* PAGES */
+.pg{display:none;}.pg.on{display:block;}
+
+/* HERO */
+.hero{min-height:91vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5rem 2rem;position:relative;overflow:hidden;}
+.h-kicker{font-size:12px;letter-spacing:7px;text-transform:uppercase;color:#c9c9c9;margin-bottom:2rem;}
+.h-title{font-family:var(--font-display);font-size:clamp(72px,14vw,160px);line-height:.88;letter-spacing:4px;margin-bottom:.5rem;}
+.h-title .line1{display:block;color:#ffffff;text-shadow:none;}
+.h-title .line2{display:block;color:var(--red);text-shadow:0 0 40px rgba(196,26,26,0.55),0 2px 0 #600;}
+.h-script{font-family:var(--font-script);font-size:clamp(42px,8vw,94px);line-height:1;color:var(--red);text-align:center;margin:.5rem 0 .7rem;}
+.h-rule{width:48px;height:2px;background:var(--red);margin:2rem auto;}
+.h-sub{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:#ffffff;text-align:center;margin-bottom:3rem;max-width:920px;}
+.h-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-fill{background:var(--red);color:#fff;border:none;padding:13px 38px;font-family:var(--font-body);font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:700;cursor:pointer;transition:background .2s;}
+.btn-fill:hover{background:var(--red2);}
+.btn-line{background:transparent;color:var(--white);border:1px solid var(--dim);padding:13px 38px;font-family:var(--font-body);font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:700;cursor:pointer;transition:all .2s;}
+.btn-line:hover{border-color:var(--white);}
+
+/* SECTIONS */
+.sec{padding:5.5rem 2rem;}
+.sec-alt{background:var(--surface);}
+.sh{text-align:center;margin-bottom:3.5rem;}
+.sh-tag{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--red);margin-bottom:.5rem;}
+.sh-title{font-family:var(--font-display);font-size:clamp(36px,7vw,72px);letter-spacing:3px;color:var(--white);}
+.sh-rule{width:36px;height:2px;background:var(--red);margin:.8rem auto 0;}
+
+/* PRODUCT GRIDS */
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(360px,1fr));gap:8px;max-width:860px;margin:0 auto;}
+.pgrid-2{display:grid;grid-template-columns:repeat(2,minmax(360px,1fr));gap:8px;max-width:860px;margin:0 auto;}
+.pgrid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,360px));justify-content:center;gap:8px;max-width:860px;margin:0 auto;}
+
+.pc{background:var(--card);cursor:pointer;transition:transform .25s;border:1px solid var(--border);position:relative;}
+.pc:hover{transform:translateY(-4px);}
+.pc-img{width:100%;aspect-ratio:var(--img-ratio,4/3);overflow:hidden;position:relative;background:#111;}
+.pc-img img{width:100%;height:100%;object-fit:var(--img-fit,cover);transition:transform .5s;transform:scale(var(--img-scale,1));}
+.pc:hover .pc-img img{transform:scale(calc(var(--img-scale,1) + .06));}
+.pc-badge{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:9px;letter-spacing:2px;padding:4px 10px;text-transform:uppercase;font-weight:700;z-index:2;}
+.pc-body{padding:.9rem 1.1rem;}
+.pc-name{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--white);font-weight:700;margin-bottom:3px;}
+.pc-sub{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:.75rem;}
+.pc-foot{display:flex;align-items:center;justify-content:space-between;}
+.pc-price{font-family:var(--font-display);font-size:20px;letter-spacing:1px;color:var(--muted);}
+.strike{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;}
+.cs-lbl{display:block;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-top:3px;font-weight:700;}
+.oos-badge{background:#1a1a1a !important;color:#555 !important;border:1px solid #2a2a2a;}
+.pc-dots{display:flex;gap:5px;}
+.cdot{width:11px;height:11px;border-radius:50%;border:1px solid var(--dim);}
+/* Modal OOS */
+.oos-btn{width:100%;background:#1a1a1a;color:#555;border:1px solid #2a2a2a;padding:14px;font-family:var(--font-body);font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:700;cursor:not-allowed;}
+.modal-cs{text-align:center;font-size:10px;letter-spacing:3px;color:var(--red);text-transform:uppercase;margin-top:.5rem;font-weight:700;}
+
+/* QUALITY */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1px;max-width:860px;margin:0 auto;border:1px solid var(--border);}
+.qi{padding:2rem 1.4rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);text-align:center;}
+.qi-ico{font-family:var(--font-display);font-size:28px;color:var(--red);letter-spacing:1px;margin-bottom:.6rem;}
+.qi-t{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--white);margin-bottom:.4rem;}
+.qi-d{font-size:11px;color:var(--muted);line-height:1.7;}
+.brand-blk{max-width:520px;margin:4rem auto 0;text-align:center;padding:3rem 2.5rem;border:1px solid var(--border);}
+.brand-blk p{font-size:13px;color:var(--muted);line-height:2;margin-bottom:2rem;}
+.brand-blk strong{font-family:var(--font-display);font-size:36px;letter-spacing:4px;color:var(--white);line-height:1.2;display:block;}
+
+/* FOOTER */
+footer{background:#040404;border-top:1px solid var(--border);padding:4rem 2.5rem 2.5rem;}
+.fi{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:3rem;}
+.fl{font-family:var(--font-display);font-size:20px;letter-spacing:3px;color:var(--white);margin-bottom:.5rem;}
+.fp{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;line-height:2;}
+.fh{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:1rem;}
+.fa{display:block;font-size:11px;color:var(--muted);letter-spacing:1px;text-decoration:none;margin-bottom:8px;cursor:pointer;text-transform:uppercase;transition:color .2s;}
+.fa:hover{color:var(--white);}
+.fbot{text-align:center;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;}
+
+/* PRODUCT PAGE */
+.pp-wrap{max-width:1240px;margin:0 auto;padding:3rem 2rem;}
+.pp-grid{display:grid;grid-template-columns:minmax(520px,1.3fr) minmax(320px,1fr);gap:2rem;align-items:start;}
+.pp-media{border:1px solid var(--border);background:#0f0f0f;padding:1rem;}
+.pp-media img{width:100%;height:auto;display:block;object-fit:contain;}
+.pp-panel{border:1px solid var(--border);background:var(--card);padding:1.5rem;}
+.pp-rel{margin-top:2.2rem;}
+.pp-rel-title{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:.9rem;}
+.pp-rel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+.pp-name{font-family:var(--font-display);font-size:42px;letter-spacing:2px;line-height:1;margin-bottom:.5rem;}
+.pp-sub{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem;}
+.pp-price{font-family:var(--font-display);font-size:34px;color:var(--red);margin-bottom:1.2rem;}
+.pp-deets{list-style:none;border-top:1px solid var(--border);padding-top:.8rem;margin-bottom:1.2rem;}
+.pp-deets li{font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;padding:4px 0;border-bottom:1px solid var(--border);}
+.pp-deets li::before{content:'+ ';color:var(--red);}
+.sz-lbl{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;}
+.sz-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.2rem;}
+.sz{border:1px solid var(--dim);background:none;color:var(--muted);font-size:10px;letter-spacing:1px;padding:7px 14px;cursor:pointer;text-transform:uppercase;transition:all .2s;font-family:var(--font-body);}
+.sz:hover,.sz.on{border-color:var(--red);color:var(--red);}
+.add-btn{width:100%;background:var(--red);color:#fff;border:none;padding:14px;font-family:var(--font-body);font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:700;cursor:pointer;transition:background .2s;}
+.add-btn:hover{background:var(--red2);}
+.add-ok{text-align:center;font-size:10px;letter-spacing:3px;color:var(--red);text-transform:uppercase;margin-top:.6rem;min-height:16px;}
+
+/* CART */
+.inner-pg{max-width:780px;margin:0 auto;padding:3.5rem 2rem;}
+.pg-title{font-family:var(--font-display);font-size:44px;letter-spacing:3px;color:var(--white);border-bottom:1px solid var(--border);padding-bottom:1rem;margin-bottom:2rem;}
+.empty{text-align:center;padding:5rem 2rem;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);}
+.ci{display:grid;grid-template-columns:90px 1fr auto;gap:1rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--border);}
+.ci img{width:90px;height:68px;object-fit:cover;background:var(--card);}
+.ci-name{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--white);font-weight:700;margin-bottom:4px;}
+.ci-sub{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+.qty-row{display:flex;align-items:center;gap:8px;}
+.qbtn{width:26px;height:26px;border:1px solid var(--dim);background:none;color:var(--white);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:border-color .2s;font-family:var(--font-body);}
+.qbtn:hover{border-color:var(--red);color:var(--red);}
+.ci-price{font-family:var(--font-display);font-size:20px;color:var(--red);}
+.cart-sum{margin-top:2rem;border-top:1px solid var(--border);padding-top:1.8rem;}
+.cs-r{display:flex;justify-content:space-between;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;}
+.cs-t{display:flex;justify-content:space-between;font-family:var(--font-display);font-size:22px;letter-spacing:2px;color:var(--white);margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);}
+.co-btn{width:100%;background:var(--red);color:#fff;border:none;padding:15px;font-family:var(--font-body);font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:700;cursor:pointer;margin-top:1.4rem;transition:background .2s;}
+.co-btn:hover{background:var(--red2);}
+.ship-note{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;text-align:center;margin-top:.75rem;}
+
+/* CHECKOUT */
+.co-grid{display:grid;grid-template-columns:1fr 340px;gap:2.5rem;align-items:start;}
+.co-sec-h{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:1rem;}
+.co-sec{margin-bottom:1.8rem;}
+.cf label{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;}
+.cf input,.cf select{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--white);padding:10px 13px;font-size:12px;letter-spacing:1px;outline:none;font-family:var(--font-body);transition:border-color .2s;margin-bottom:.6rem;}
+.cf input:focus,.cf select:focus{border-color:var(--red);}
+.cf select option{background:var(--surface);}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
+.os{background:var(--surface);border:1px solid var(--border);padding:1.5rem;position:sticky;top:72px;}
+.os-h{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:1rem;}
+.os-item{display:flex;justify-content:space-between;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:.4rem 0;}
+.os-tot{display:flex;justify-content:space-between;font-family:var(--font-display);font-size:20px;letter-spacing:2px;color:var(--white);margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border);}
+.pay-btn{width:100%;background:var(--red);color:#fff;border:none;padding:15px;font-family:var(--font-body);font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:700;cursor:pointer;margin-top:1.4rem;transition:background .2s;}
+.pay-btn:hover{background:var(--red2);}
+
+/* SIZE GUIDE */
+.sg-sec-h{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--red);margin-bottom:.8rem;padding-bottom:.5rem;border-bottom:1px solid var(--border);margin-top:2.5rem;}
+.sg-tbl{width:100%;border-collapse:collapse;font-size:11px;letter-spacing:1px;}
+.sg-tbl th{text-align:left;padding:9px 12px;color:var(--muted);text-transform:uppercase;font-size:10px;letter-spacing:2px;border-bottom:1px solid var(--border);}
+.sg-tbl td{padding:9px 12px;color:#aaa;border-bottom:1px solid var(--border);text-transform:uppercase;}
+.sg-tbl tr:hover td{color:var(--white);background:var(--surface);}
+.sg-tips{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin-top:2rem;}
+.sg-tips-h{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:.8rem;}
+.sg-tip{font-size:11px;color:var(--muted);letter-spacing:.5px;padding:.3rem 0;}
+.sg-tip::before{content:'✦  ';color:var(--red);font-size:9px;}
+
+/* CONFIRM */
+.confirm-pg{text-align:center;padding:7rem 2rem;}
+.confirm-pg h2{font-family:var(--font-display);font-size:60px;letter-spacing:4px;color:var(--white);margin-bottom:.5rem;}
+.confirm-pg p{font-size:12px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;line-height:2.2;margin-bottom:3rem;}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  nav{padding:0 1rem;}
+  .n-links{display:none;}
+  .pgrid{grid-template-columns:1fr;max-width:460px;}
+  .pgrid-2{grid-template-columns:1fr;max-width:460px;}
+  .pgrid-3{grid-template-columns:1fr;max-width:460px;}
+  .pp-wrap{padding:2rem 1rem;}
+  .pp-grid{grid-template-columns:1fr;}
+  .pp-rel-grid{grid-template-columns:1fr;}
+  .pp-name{font-size:34px;}
+  .co-grid{grid-template-columns:1fr;}
+  .inner-pg{padding:2rem 1rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="n-logo" href="#" onclick="nav('home');return false;">
+    <span>OBSESSION ARC</span>
+  </a>
+  <div class="n-links">
+    <a onclick="goSec('tees')">Tees</a>
+    <a onclick="goSec('hoodies')">Hoodies</a>
+    <a onclick="goSec('caps')">Caps</a>
+    <a onclick="nav('sizeguide')">Size Guide</a>
+  </div>
+  <button class="n-cart" onclick="nav('cart')">Cart (<span id="cc">0</span>)</button>
+</nav>
+
+<div class="mq"><div class="mq-inner" id="mq1"></div></div>
+
+<!-- HOME PAGE -->
+<div id="pg-home" class="pg on">
+  <section class="hero">
+    <p class="h-kicker">✦ &nbsp; Est. 2024 &nbsp; ✦</p>
+    <h1 class="h-title"><span class="line1">OBSESSION</span><span class="line2">ARC</span></h1>
+    <div class="h-rule"></div>
+    <p class="h-script">Code of Conduct</p>
+    <p class="h-sub">BUILD SOMETHING THAT CAN'T BE TAKEN AWAY FROM YOU</p>
+    <div class="h-btns">
+      <button class="btn-fill" onclick="goSec('tees')">Shop Collection</button>
+      <button class="btn-line" onclick="nav('sizeguide')">Size Guide</button>
+    </div>
+  </section>
+
+  <section class="sec sec-alt" id="tees">
+    <div class="sh">
+      <p class="sh-tag">Premium Cotton · 240 GSM · 3D Puff Embroidery</p>
+      <h2 class="sh-title">T-SHIRTS</h2>
+      <div class="sh-rule"></div>
+    </div>
+    <div class="pgrid" id="tee-grid"></div>
+  </section>
+
+  <section class="sec" id="hoodies">
+    <div class="sh">
+      <p class="sh-tag">Heavyweight · 420 GSM · 100% Cotton</p>
+      <h2 class="sh-title">HOODIES</h2>
+      <div class="sh-rule"></div>
+    </div>
+    <div class="pgrid-3" id="hoodie-grid"></div>
+  </section>
+
+  <div class="mq"><div class="mq-inner" id="mq2"></div></div>
+
+  <section class="sec sec-alt" id="caps">
+    <div class="sh">
+      <p class="sh-tag">Premium Headwear · 2 Colors · Built Different</p>
+      <h2 class="sh-title">CAPS</h2>
+      <div class="sh-rule"></div>
+    </div>
+    <div class="pgrid-2" id="cap-grid"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sh">
+      <p class="sh-tag">No Shortcuts · Only Quality</p>
+      <h2 class="sh-title">BUILT DIFFERENT</h2>
+      <div class="sh-rule"></div>
+    </div>
+    <div class="qgrid">
+      <div class="qi"><div class="qi-ico">3D</div><p class="qi-t">Puff Embroidery</p><p class="qi-d">Raised dimensional texture. Built to last, never flattens.</p></div>
+      <div class="qi"><div class="qi-ico">240</div><p class="qi-t">GSM Tee Fabric</p><p class="qi-d">Heavyweight 100% cotton. Pre-shrunk, true to size.</p></div>
+      <div class="qi"><div class="qi-ico">420</div><p class="qi-t">GSM Hoodies</p><p class="qi-d">Thick, cozy, double-stitched. Feels like armour.</p></div>
+      <div class="qi"><div class="qi-ico">HD</div><p class="qi-t">Screen Print</p><p class="qi-d">High-detail premium prints. Fade-resistant for life.</p></div>
+      <div class="qi"><div class="qi-ico">Free</div><p class="qi-t">Shipping India</p><p class="qi-d">Free shipping available across India on every order.</p></div>
+    </div>
+    <div class="brand-blk">
+      <p>Obsession Arc is for the ones who chase more, do more, and never settle. Every piece is designed to remind you of your standards and your obsession.</p>
+      <strong>NO SHORTCUTS<br>ONLY QUALITY</strong>
+    </div>
+  </section>
+
+</div>
+
+<!-- PRODUCT PAGE -->
+<div id="pg-product" class="pg">
+  <div class="pp-wrap">
+    <button class="btn-line" style="margin-bottom:1rem;" onclick="nav('home')">← Back to Shop</button>
+    <div class="pp-grid">
+      <div class="pp-media">
+        <img id="pp-img" src="" alt="product image">
+      </div>
+      <div class="pp-panel">
+        <p class="pp-name" id="pp-name"></p>
+        <p class="pp-sub" id="pp-sub"></p>
+        <p class="pp-price" id="pp-price"></p>
+        <ul class="pp-deets" id="pp-deets"></ul>
+        <div class="sz-lbl">Select Size</div>
+        <div class="sz-row" id="pp-sizes"></div>
+        <button class="oos-btn" disabled>Out of Stock</button>
+        <div class="modal-cs">✦ Coming Soon ✦</div>
+      </div>
+    </div>
+    <div class="pp-rel">
+      <p class="pp-rel-title">You May Also Like</p>
+      <div class="pp-rel-grid" id="pp-related"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CART PAGE -->
+<div id="pg-cart" class="pg">
+  <div class="inner-pg">
+    <div class="pg-title">YOUR CART</div>
+    <div id="cart-body"></div>
+    <div id="cart-sum"></div>
+    <button class="btn-line" style="width:100%;margin-top:1rem;" onclick="nav('home')">← Continue Shopping</button>
+  </div>
+</div>
+
+<!-- CHECKOUT PAGE -->
+<div id="pg-checkout" class="pg">
+  <div class="inner-pg">
+    <div class="pg-title">CHECKOUT</div>
+    <div class="co-grid">
+      <div>
+        <div class="co-sec">
+          <div class="co-sec-h">Contact</div>
+          <div class="cf">
+            <label>Email</label><input type="email" placeholder="you@email.com">
+            <label>Phone</label><input type="tel" placeholder="+91 00000 00000">
+          </div>
+        </div>
+        <div class="co-sec">
+          <div class="co-sec-h">Shipping Address</div>
+          <div class="cf">
+            <label>Full Name</label><input placeholder="Your full name">
+            <label>Address</label><input placeholder="Street address">
+            <label>City</label><input placeholder="City">
+            <div class="two-col">
+              <div><label>State</label><input placeholder="State"></div>
+              <div><label>PIN Code</label><input placeholder="000000"></div>
+            </div>
+            <label>Country</label>
+            <select><option>India</option><option>United States</option><option>United Kingdom</option><option>Australia</option><option>Canada</option></select>
+          </div>
+        </div>
+        <div class="co-sec">
+          <div class="co-sec-h">Payment</div>
+          <div class="cf">
+            <label>Card Number</label><input placeholder="0000 0000 0000 0000">
+            <div class="two-col">
+              <div><label>Expiry</label><input placeholder="MM / YY"></div>
+              <div><label>CVV</label><input placeholder="000"></div>
+            </div>
+            <label>Name on Card</label><input placeholder="As on card">
+          </div>
+        </div>
+        <button class="pay-btn" onclick="placeOrder()">Place Order →</button>
+        <button class="btn-line" style="width:100%;margin-top:.75rem;" onclick="nav('cart')">← Back to Cart</button>
+      </div>
+      <div>
+        <div class="os">
+          <div class="os-h">Order Summary</div>
+          <div id="os-items"></div>
+          <div class="os-tot"><span>Total</span><span id="os-total">₹0</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SIZE GUIDE PAGE -->
+<div id="pg-sizeguide" class="pg">
+  <div class="inner-pg">
+    <div class="pg-title">SIZE GUIDE</div>
+    <p style="font-size:11px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;">All measurements in inches · Relaxed fit · Pre-shrunk</p>
+
+    <div class="sg-sec-h">T-Shirts — 240 GSM · Relaxed Fit</div>
+    <table class="sg-tbl">
+      <tr><th>Size</th><th>Chest</th><th>Length</th><th>Shoulder</th><th>Sleeve</th></tr>
+      <tr><td>S</td><td>38–40</td><td>27</td><td>17</td><td>8</td></tr>
+      <tr><td>M</td><td>40–42</td><td>28</td><td>18</td><td>8.5</td></tr>
+      <tr><td>L</td><td>42–44</td><td>29</td><td>19</td><td>9</td></tr>
+      <tr><td>XL</td><td>44–46</td><td>30</td><td>20</td><td>9.5</td></tr>
+      <tr><td>XXL</td><td>46–48</td><td>31</td><td>21</td><td>10</td></tr>
+    </table>
+
+    <div class="sg-sec-h">Hoodies — 420 GSM · Dropped Shoulders · Relaxed Fit</div>
+    <table class="sg-tbl">
+      <tr><th>Size</th><th>Chest</th><th>Length</th><th>Shoulder</th><th>Sleeve</th></tr>
+      <tr><td>S</td><td>40–42</td><td>26</td><td>22</td><td>23.5</td></tr>
+      <tr><td>M</td><td>42–44</td><td>27</td><td>23</td><td>24</td></tr>
+      <tr><td>L</td><td>44–46</td><td>28</td><td>24</td><td>24.5</td></tr>
+      <tr><td>XL</td><td>46–48</td><td>29</td><td>25</td><td>25</td></tr>
+      <tr><td>XXL</td><td>48–50</td><td>30</td><td>26</td><td>25.5</td></tr>
+    </table>
+
+    <div class="sg-sec-h">Caps — One Size Fits Most</div>
+    <table class="sg-tbl">
+      <tr><th>Style</th><th>Closure</th><th>Head Circumference</th><th>Fit</th></tr>
+      <tr><td>Trucker Cap</td><td>Snapback</td><td>54–60 cm</td><td>Adjustable</td></tr>
+      <tr><td>Baseball Cap</td><td>Strapback</td><td>54–60 cm</td><td>Adjustable</td></tr>
+    </table>
+
+    <div class="sg-tips">
+      <div class="sg-tips-h">Fit Tips</div>
+      <div class="sg-tip">All tees are pre-shrunk — order your normal size.</div>
+      <div class="sg-tip">Hoodies have dropped shoulders and an oversized feel — size down for a closer fit.</div>
+      <div class="sg-tip">Measure your chest at the widest point, tape level and snug.</div>
+      <div class="sg-tip">Machine wash cold, tumble dry low. Do not bleach. Do not iron on print.</div>
+      <div class="sg-tip">Limited stock · No restocks — verify your size before ordering.</div>
+    </div>
+    <button class="btn-line" style="width:100%;margin-top:2rem;" onclick="nav('home')">← Back to Shop</button>
+  </div>
+</div>
+
+<!-- ORDER CONFIRM PAGE -->
+<div id="pg-confirm" class="pg">
+  <div class="confirm-pg">
+    <h2>ORDER PLACED</h2>
+    <div style="width:48px;height:2px;background:var(--red);margin:1rem auto 2rem;"></div>
+    <p>Thank you for your order.<br>You'll receive a confirmation email shortly.<br>Build something that can't be taken away from you.</p>
+    <button class="btn-fill" onclick="nav('home')">Continue Shopping</button>
+  </div>
+</div>
+
+<footer>
+  <div class="fi">
+    <div><div class="fl">OBSESSION ARC</div><p class="fp">Est. 2024<br>obsessionarc.com<br><br>Build something that<br>can't be taken<br>away from you.</p></div>
+    <div><p class="fh">Shop</p><a class="fa" onclick="goSec('tees')">T-Shirts</a><a class="fa" onclick="goSec('hoodies')">Hoodies</a><a class="fa" onclick="goSec('caps')">Caps</a></div>
+    <div><p class="fh">Info</p><a class="fa" onclick="nav('sizeguide')">Size Guide</a><a class="fa">Shipping Info</a><a class="fa">Returns</a><a class="fa">Contact</a></div>
+    <div><p class="fh">Follow</p><a class="fa">Instagram</a><a class="fa">TikTok</a></div>
+  </div>
+  <div class="fbot"><p>Worldwide Shipping &nbsp;✦&nbsp; Limited Stock · No Restocks</p><p style="margin-top:6px;">© Obsession Arc 2024</p></div>
+</footer>
+
+<script>
+// ─── PRODUCT IMAGES ───────────────────────────────────────────────────────────
+// Using only files that exist in the same folder as this HTML file.
+const IMG = {
+  // Tees
+  white_mockup: 'White mock up.png',
+  black_mockup: 'Black classic mockup.png',
+  vblack_mockup: 'vintage black - mockup .png',
+  vgray_t_fb: 'Vintage Gray T - back and front.png',
+
+  // Hoodie
+  vgray_h_mk: 'vintage Gray Hoodie mockup.png',
+
+  // Caps
+  tc_blk_mk: 'TRUCKER CAP - BLACK-mockup.png',
+  bb_blk_mk: 'BASEBALL CAP - BLACK-mockup.png',
+  bb_blk_detail: 'Black Baseball cap mockup.png',
+  bb_gry_mk: 'GRAY Baseball cap mockup.png',
+  tc_gry_mk: 'Gray Tucker cap mockup .png',
+};
+
+// ─── PRODUCT CATALOG ──────────────────────────────────────────────────────────
+const CATALOG = {
+  tees:[
+    {id:'t1',name:'Classic Tee — White',sub:'White · Limited Edition',price:1199,badge:'Limited',
+     details:['100% Cotton','240 GSM','Pre-Shrunk','Double Stitched','Relaxed Fit','Front 3D Puff Embroidery','Back Premium Screen Print','Lower Back Print'],
+     colors:['#f4f1ec'],sizes:['M','L'],
+     img:IMG.white_mockup,
+     gallery:[IMG.white_mockup]},
+
+    {id:'t2',name:'Classic Tee — Black',sub:'Black · Red 3D Puff Embroidery',price:1199,badge:'',
+     details:['100% Cotton','240 GSM','Pre-Shrunk','Double Stitched','Relaxed Fit','Red 3D Puff Embroidery Left Chest'],
+     colors:['#111'],sizes:['M','L'],
+     img:IMG.black_mockup,
+     gallery:[IMG.black_mockup]},
+
+    {id:'t3',name:'Obsession Tee — Vintage Black',sub:'Vintage Black · Gothic Back Print',price:1199,badge:'Limited',
+     details:['100% Cotton','240 GSM','Vintage Wash','Pre-Shrunk','Double Stitched','Premium Screen Print Back','Sorry Honey My Love Is Obsession'],
+     colors:['#1a1a1a'],sizes:['M','L'],
+     img:IMG.vblack_mockup,
+     gallery:[IMG.vblack_mockup]},
+
+    {id:'t4',name:'Code of Conduct — Vintage Gray',sub:'Vintage Gray · 3D Puff Embroidery',price:1199,badge:'',
+     details:['100% Cotton','240 GSM','Vintage Wash','Pre-Shrunk','Double Stitched','3D Puff Embroidery Front Chest','Premium Screen Print'],
+     colors:['#5a5a5a'],sizes:['M','L'],
+     img:IMG.vgray_t_fb,
+     gallery:[IMG.vgray_t_fb]},
+  ],
+  hoodies:[
+    {id:'h1',name:'Code of Conduct Hoodie',sub:'Vintage Gray · 420 GSM · 3D Puff Embroidery',price:2499,badge:'',
+     details:['100% Cotton','420 GSM Heavyweight','Pre-Shrunk','Double Stitched','Dropped Shoulders','Relaxed Fit','3D Puff Embroidery Front Chest','Soft Interior','Ribbed Cuffs & Hem'],
+     colors:['#5a5a5a'],sizes:['M','L'],
+     img:IMG.vgray_h_mk,
+     gallery:[IMG.vgray_h_mk]},
+  ],
+  caps:[
+    {id:'c1',name:'Trucker Cap — Black',sub:'Black · Red 3D Embroidery · Snapback',price:1499,badge:'',
+     details:['100% Cotton Front','Polyester Mesh Back','Structured 5-Panel','Pre-Curved Visor','Adjustable Snapback','One Size Fits Most','Red 3D Puff Embroidery'],
+     colors:['#111'],sizes:['Free Size'],
+     img:IMG.tc_blk_mk,
+     gallery:[IMG.tc_blk_mk]},
+
+    {id:'c2',name:'Baseball Cap — Black',sub:'Black · Red 3D Embroidery · Strapback',price:1499,badge:'',
+     details:['100% Cotton','6-Panel Construction','Pre-Curved Visor','Adjustable Strapback','One Size Fits Most','Red 3D Puff Embroidery'],
+     colors:['#111'],sizes:['Free Size'],
+     img:IMG.bb_blk_mk,
+     gallery:[IMG.bb_blk_mk,IMG.bb_blk_detail]},
+
+    {id:'c3',name:'Trucker Cap — Gray',sub:'Gray · Black 3D Embroidery · Snapback',price:1499,badge:'',
+     details:['100% Cotton Front','Polyester Mesh Back','Structured 5-Panel','Pre-Curved Visor','Adjustable Snapback','One Size Fits Most','Black 3D Puff Embroidery'],
+     colors:['#5a5a5a'],sizes:['Free Size'],
+     img:IMG.tc_gry_mk,
+     gallery:[IMG.tc_gry_mk]},
+
+    {id:'c4',name:'Baseball Cap — Gray',sub:'Gray · Black 3D Embroidery · Strapback',price:1499,badge:'',
+     details:['100% Cotton','Unstructured 6-Panel','Pre-Curved Visor','Tonal Stitching','Adjustable Strapback','One Size Fits Most','Black 3D Puff Embroidery'],
+     colors:['#5a5a5a'],sizes:['Free Size'],
+     img:IMG.bb_gry_mk,
+     gallery:[IMG.bb_gry_mk]},
+  ],
+};
+// ─── STATE ────────────────────────────────────────────────────────────────────
+let cart=[];let curP=null;let selSz='';
+
+// ─── HELPERS ──────────────────────────────────────────────────────────────────
+function allProds(){return[...CATALOG.tees,...CATALOG.hoodies,...CATALOG.caps];}
+function findP(id){return allProds().find(p=>p.id===id);}
+
+// ─── MARQUEE ──────────────────────────────────────────────────────────────────
+function buildMarquees(){
+  const w=['Build Something That Can\'t Be Taken Away From You','✦','Obsession Arc','✦','Est. 2024','✦','Limited Editions','✦','Code of Conduct','✦','No Shortcuts','✦','Only Quality','✦'];
+  const html=[...w,...w,...w].map(s=>`<span>${s}</span>`).join('');
+  ['mq1','mq2'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=html;});
+}
+
+// ─── PRODUCT CARDS ────────────────────────────────────────────────────────────
+function buildCard(p){
+  const isHoodie=p.id==='h1';
+  const isTee=p.id.startsWith('t');
+  const isCap=p.id.startsWith('c');
+  const keepOriginalRatio=isHoodie||isTee||isCap;
+  const cardVars=[
+    `--img-scale:1`,
+    `--img-ratio:${keepOriginalRatio?'16/10':'4/3'}`,
+    `--img-fit:${keepOriginalRatio?'contain':'cover'}`
+  ].join(';');
+  return`<div class="pc" onclick="openProduct('${p.id}')" style="${cardVars};">
+    <div class="pc-img">
+      <div class="pc-badge oos-badge">Out of Stock</div>
+      <img src="${p.img}" alt="${p.name}" loading="lazy" style="opacity:.72;">
+    </div>
+    <div class="pc-body">
+      <p class="pc-name">${p.name}</p>
+      <p class="pc-sub">${p.sub}</p>
+      <div class="pc-foot">
+        <div>
+          <span class="pc-price strike">&#8377;${p.price.toLocaleString()}</span>
+          <span class="cs-lbl">Coming Soon</span>
+        </div>
+        <div class="pc-dots">${p.colors.map(c=>`<div class="cdot" style="background:${c};border-color:${c==='#f4f1ec'?'#555':c}"></div>`).join('')}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function buildGrids(){
+  document.getElementById('tee-grid').innerHTML=CATALOG.tees.map(buildCard).join('');
+  document.getElementById('hoodie-grid').innerHTML=CATALOG.hoodies.map(buildCard).join('');
+  document.getElementById('cap-grid').innerHTML=CATALOG.caps.map(buildCard).join('');
+}
+
+function pickRandomRelated(currentId,count){
+  const pool=allProds().filter(p=>p.id!==currentId);
+  for(let i=pool.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [pool[i],pool[j]]=[pool[j],pool[i]];
+  }
+  return pool.slice(0,Math.min(count,pool.length));
+}
+
+function renderRelatedProducts(currentId){
+  const related=pickRandomRelated(currentId,4);
+  document.getElementById('pp-related').innerHTML=related.map(buildCard).join('');
+}
+
+// ─── PRODUCT PAGE ─────────────────────────────────────────────────────────────
+function openProduct(id){
+  const p=findP(id);if(!p)return;
+  curP=p;selSz=p.sizes[0]||'M';
+  document.getElementById('pp-name').textContent=p.name;
+  document.getElementById('pp-sub').textContent=p.sub;
+  document.getElementById('pp-price').innerHTML='<span style="text-decoration:line-through;text-decoration-color:#c41a1a;text-decoration-thickness:2px;color:#4a4a4a;">&#8377;'+p.price.toLocaleString()+'</span>';
+  document.getElementById('pp-img').src=p.img;
+  document.getElementById('pp-img').alt=p.name;
+  document.getElementById('pp-deets').innerHTML=p.details.map(d=>`<li>${d}</li>`).join('');
+  document.getElementById('pp-sizes').innerHTML=p.sizes.map(s=>`<button class="sz${s===selSz?' on':''}" onclick="selProductSize(this,'${s}')">${s}</button>`).join('');
+  renderRelatedProducts(p.id);
+  nav('product');
+}
+function selProductSize(btn,sz){document.querySelectorAll('#pp-sizes .sz').forEach(b=>b.classList.remove('on'));btn.classList.add('on');selSz=sz;}
+
+// ─── CART ─────────────────────────────────────────────────────────────────────
+
+function renderCart(){
+  const body=document.getElementById('cart-body');
+  const sum=document.getElementById('cart-sum');
+  if(!cart.length){body.innerHTML='<div class="empty">Your cart is empty</div>';sum.innerHTML='';return;}
+  body.innerHTML=cart.map((item,i)=>`
+    <div class="ci">
+      <img src="${item.img}" alt="${item.name}">
+      <div>
+        <p class="ci-name">${item.name}</p>
+        <p class="ci-sub">${item.sub} · Size: ${item.size}</p>
+        <div class="qty-row">
+          <button class="qbtn" onclick="upd(${i},-1)">&#8722;</button>
+          <span style="font-size:12px;color:#aaa;min-width:18px;text-align:center;">${item.qty}</span>
+          <button class="qbtn" onclick="upd(${i},1)">+</button>
+        </div>
+      </div>
+      <div class="ci-price">&#8377;${(item.price*item.qty).toLocaleString()}</div>
+    </div>`).join('');
+  const sub=cart.reduce((a,i)=>a+i.price*i.qty,0);
+  const ship=sub>=3000?0:149;
+  sum.innerHTML=`<div class="cart-sum">
+    <div class="cs-r"><span>Subtotal</span><span>&#8377;${sub.toLocaleString()}</span></div>
+    <div class="cs-r"><span>Shipping</span><span>${ship===0?'Free':'&#8377;'+ship}</span></div>
+    <div class="cs-t"><span>Total</span><span>&#8377;${(sub+ship).toLocaleString()}</span></div>
+    <button class="co-btn" onclick="nav('checkout')">Proceed to Checkout &#8594;</button>
+    ${sub<3000?`<p class="ship-note">Add &#8377;${(3000-sub).toLocaleString()} more for free shipping</p>`:'<p class="ship-note" style="color:var(--red)">Free shipping applied ✦</p>'}
+  </div>`;
+}
+
+function upd(i,d){
+  cart[i].qty+=d;
+  if(cart[i].qty<=0)cart.splice(i,1);
+  document.getElementById('cc').textContent=cart.reduce((a,i)=>a+i.qty,0);
+  renderCart();
+}
+
+// ─── CHECKOUT ─────────────────────────────────────────────────────────────────
+function renderCheckout(){
+  const sub=cart.reduce((a,i)=>a+i.price*i.qty,0);
+  const ship=sub>=3000?0:149;
+  document.getElementById('os-items').innerHTML=
+    cart.map(i=>`<div class="os-item"><span>${i.name} ×${i.qty}</span><span>&#8377;${(i.price*i.qty).toLocaleString()}</span></div>`).join('')
+    +`<div class="os-item"><span>Shipping</span><span>${ship===0?'Free':'&#8377;'+ship}</span></div>`;
+  document.getElementById('os-total').textContent='₹'+(sub+ship).toLocaleString();
+}
+
+function placeOrder(){
+  cart=[];
+  document.getElementById('cc').textContent=0;
+  nav('confirm');
+}
+
+// ─── PAGE NAVIGATION ──────────────────────────────────────────────────────────
+function nav(page){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.getElementById('pg-'+page).classList.add('on');
+  if(page==='cart')renderCart();
+  if(page==='checkout')renderCheckout();
+  window.scrollTo(0,0);
+}
+
+function goSec(id){
+  nav('home');
+  setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'}),60);
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+buildMarquees();
+buildGrids();
+</script>
+</body>
+</html>
